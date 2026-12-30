@@ -1,15 +1,15 @@
 {
  "files": {
   "blog.py": "c7608adbb139925cd8cd21153e7f62891fe271fa4a6ea1ba6e20145ee1de133d",
-  "blogkit/__init__.py": "9f954e0a7fc85d402217a02d3e3f4940e61ff3e404b5128c8445c97d4436a335",
+  "blogkit/__init__.py": "a1460e18246f162217fadb8efca6015554515c62df696aa1009a222c8e622b54",
   "blogkit/cards.py": "ed4d253c08eb6dc223e9fd31a8d9d071b4c6c5bf778dc36f66595127ee354f23",
-  "blogkit/changes.py": "4bb7bf9ced903b3bf9ebed100656d812d89679b151c99879c4f05e803c56090c",
+  "blogkit/changes.py": "7a0a8b2552cf43b96f4f2a4e49781fc2ad7fcff3a32689ec0ad70d34c48dff90",
   "blogkit/config.py": "94171d2dee78fc4151c7bc80fa29515f7968b4a1f90b94188f821787276060be",
-  "blogkit/content.py": "8db205adb5bdddf39a3fc753c4427f0e0ebd4a29de36f17d6c679d6e31cba175",
+  "blogkit/content.py": "6823dc584a7a486c228e85328a149b7149aa25d26ca1077e20e4064f42784dc9",
   "blogkit/ftp.py": "89e6fee54ddc66473ee09aa16cc6de84d63f16d03593ec900881d7b3bcfd70e1",
   "blogkit/output.py": "336cb006fe033367abc5b873772156e402319101815444b50a729c00f89b8cbb",
   "blogkit/safety.py": "02ba7f07eb58584fa7fe1d65e85066b4ade50d6da2ec2c532eff1db65c396ba4",
   "blogkit/say.py": "9b1bc15326c0554c5d21545edbe9157221df89824f4de32b0ef85ce89378c332"
  },
- "version": "0.5.0"
+ "version": "0.5.1"
 }

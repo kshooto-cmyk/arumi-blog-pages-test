@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from .config import BlogError, load_config
+from .content import read
 from .output import build
 from .say import say
 
@@ -44,6 +45,21 @@ def files_in(site: Path) -> dict[str, bytes]:
     return {n: re.sub((mark % "[\"']").encode(), b"", data) if n.endswith(".html") else data for n, data in files.items()}
 
 
+def undated(old: Path, new: Path, live: set[str]) -> list[str]:
+    """公開したあとで題名か本文を直したのに、updated がそのままの記事。"""
+    found = []
+    for f in sorted((new / "posts").glob("*/index.*")):
+        was = old / f.relative_to(new)
+        if f.suffix not in (".md", ".html") or not was.is_file():
+            continue
+        (a, before), (b, after) = read(was), read(f)
+        if unquote(a.get("url") or f"/{f.parent.name}/").strip("/") + "/index.html" not in live:       # まだ公開していなかった
+            continue
+        if (a.get("title"), before.strip()) != (b.get("title"), after.strip()) and a.get("updated") == b.get("updated"):
+            found.append(f.relative_to(new).as_posix())
+    return found
+
+
 def changes(root: Path, asked: str = "") -> str:
     base = base_of(root, asked)
     cfg = load_config(root)
@@ -58,6 +74,7 @@ def changes(root: Path, asked: str = "") -> str:
             raise BlogError([say("比べる相手を作れませんでした：", "Could not build the version to compare with: ") + made.stderr.strip()[-1000:]])
         build(cfg, Path(tmp) / "new")
         before, after = files_in(old / "dist"), files_in(Path(tmp) / "new")
+        stale = undated(old, root, before.keys() & after.keys())
 
     moved = {unquote(k).strip("/") for k in cfg.redirects}
     url = lambda name: cfg.base + "/" + re.sub(r"(^|/)index\.html$", r"\1", name)
@@ -73,4 +90,8 @@ def changes(root: Path, asked: str = "") -> str:
     if gone:
         lines.append(say("消えるURLを開いた人には、ページがないと出ます。移したものなら、blog.yaml の redirects に前のURLを書いてください",
                          "Visitors to a URL that disappears will get \"page not found\". If it moved, add the old URL to redirects in blog.yaml"))
+    if stale:
+        lines.append(say("中身を直したのに、updated がそのままの記事があります。先頭の欄の updated に、直した日時を書いてください（字の間違いを直しただけなら、そのままでかまいません）：",
+                         "These posts were revised, but updated is unchanged. Set updated at the top of each post to the time of the revision (not needed if you only fixed typos):"))
+        lines += [f"  {f}" for f in stale]
     return "\n".join(lines)

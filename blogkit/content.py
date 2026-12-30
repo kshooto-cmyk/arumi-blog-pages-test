@@ -219,7 +219,7 @@ def _lead(paragraphs: list[str], size: int = 110) -> str:
     return text[:cut + 1].strip() if cut > 40 else text[:size].rstrip() + "…"
 
 
-def _read(source: Path) -> tuple[dict, str]:
+def read(source: Path) -> tuple[dict, str]:
     raw = source.read_text(encoding="utf-8")
     m = _FRONT.match(raw)
     if not m:
@@ -228,7 +228,7 @@ def _read(source: Path) -> tuple[dict, str]:
 
 
 def _entry(kind: str, slug: str, source: Path, cfg: Config, now: dt.datetime, preview: bool, problems: list[str]) -> Entry | None:
-    meta, text = _read(source)
+    meta, text = read(source)
     draft = _flag(meta.get("draft", "false"))
     if draft and not preview:               # 下書きは、日時や中身が書きかけでもよい
         return None
