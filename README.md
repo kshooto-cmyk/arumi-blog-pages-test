@@ -1,0 +1,1 @@
+# arumi-blog-pages-test
