@@ -1,7 +1,7 @@
 {
  "files": {
   "blog.py": "c7608adbb139925cd8cd21153e7f62891fe271fa4a6ea1ba6e20145ee1de133d",
-  "blogkit/__init__.py": "c3a7707041a45e6f15c90158cd990e9f9ab0e4a2df03558a1673526a3703dcd2",
+  "blogkit/__init__.py": "9f954e0a7fc85d402217a02d3e3f4940e61ff3e404b5128c8445c97d4436a335",
   "blogkit/cards.py": "ed4d253c08eb6dc223e9fd31a8d9d071b4c6c5bf778dc36f66595127ee354f23",
   "blogkit/changes.py": "4bb7bf9ced903b3bf9ebed100656d812d89679b151c99879c4f05e803c56090c",
   "blogkit/config.py": "94171d2dee78fc4151c7bc80fa29515f7968b4a1f90b94188f821787276060be",
@@ -11,5 +11,5 @@
   "blogkit/safety.py": "02ba7f07eb58584fa7fe1d65e85066b4ade50d6da2ec2c532eff1db65c396ba4",
   "blogkit/say.py": "9b1bc15326c0554c5d21545edbe9157221df89824f4de32b0ef85ce89378c332"
  },
- "version": "0.3.2"
+ "version": "0.5.0"
 }
