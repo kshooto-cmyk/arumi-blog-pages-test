@@ -1,0 +1,35 @@
+{% macro meta(p, t) %}
+<p class="meta"><time datetime="{{ p.date | day }}">{{ p.date | day }}</time>
+{% if p.status %}<strong class="status">{{ t[p.status] }}</strong>{% endif %}
+{% for c in p.categories %}
+<a class="tag" style="--c:{{ c.color }}" href="{{ ('/category/' ~ c.slug ~ '/') | url }}">{{ c.name }}</a>
+{% endfor %}
+<span>{{ t.minutes | replace("{n}", p.minutes) }}</span></p>
+{% endmacro %}
+
+{% macro entries(posts, t) %}
+{% for p in posts %}
+<article class="entry{% if p.image %} has-pic{% endif %}" style="--c:{{ p.categories[0].color if p.categories else 'var(--accent)' }}">
+<div>
+{{ meta(p, t) }}
+<h2><a href="{{ p.url | url }}">{{ p.title }}</a></h2>
+<p class="lead">{{ p.description }}</p>
+</div>
+{% if p.image %}
+<a class="pic" href="{{ p.url | url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.image if '://' in p.image else p.image | url }}" alt="" loading="lazy"></a>
+{% endif %}
+</article>
+{% else %}
+<p class="empty">{{ t.empty }}</p>
+{% endfor %}
+{% endmacro %}
+
+{% macro pager(page, last, older, newer, t) %}
+{% if last > 1 %}
+<nav class="pager" aria-label="{{ t.pages }}">
+{% if newer %}<a rel="prev" href="{{ newer | url }}">{{ t.newer_page }}</a>{% endif %}
+<span>{{ page }} / {{ last }}</span>
+{% if older %}<a rel="next" href="{{ older | url }}">{{ t.older_page }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head"><h1>{{ title }}</h1></header>
+<div class="columns one"><div>
+<form class="find" role="search" data-index="{{ '/search.json' | url }}" data-found="{{ t.search_found }}" data-none="{{ t.search_none }}" data-error="{{ t.search_error }}">
+<label for="q">{{ t.search_label }}</label>
+<div><input id="q" name="q" type="search" autocomplete="off"><button>{{ t.search_button }}</button></div>
+</form>
+<noscript><p>{{ t.search_noscript }}</p></noscript>
+<p id="found" role="status"></p>
+<ul class="rows" id="hits"></ul>
+</div></div>
+{% endblock %}

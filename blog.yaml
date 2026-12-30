@@ -1,0 +1,45 @@
+# ブログの設定。サイトごとに違うものは、全部ここに書く（鍵やパスワードは書かない）
+
+name: "arumi-blog の試し置き場"
+tagline: "GitHub Pages で公開できるかを確かめるブログ"          # トップの見出しと、検索結果に出る短い説明
+url: "https://kshooto-cmyk.github.io/arumi-blog-pages-test"                  # 公開するURL。GitHub Pages なら https://名前.github.io/リポジトリ のように、下の階層も書く
+language: ja          # theme/strings.<ここ>.yaml の文言を使う（ja / en）
+timezone: Asia/Tokyo          # 記事の日時は、この地域の時刻として読む
+
+author:
+  name: "arumi"
+  type: Person                  # 個人は Person、会社や編集部は Organization
+  bio: ""                       # 記事の下に出す紹介文。空なら出さない
+  url: /about/                  # 紹介文から開くページ
+
+# カテゴリー。左の英字がURLになる（/category/notes/）。色は文字にも使うので、濃いめを選ぶ
+categories:
+  notes:
+    name: "お知らせとメモ"
+    description: "サイトのお知らせと、短いメモ。"
+    color: "#1f5fbf"
+  guide:
+    name: "使い方"
+    description: "このブログの書き方と、公開のしかた。"
+    color: "#a8480f"
+
+posts_per_page: 10
+accent: "#1f5fbf"               # リンクやボタンの色
+image: ""                       # 画像がない記事をSNSで共有したときの画像（例 /share.png を static/ に置く）
+
+# アフィリエイト。下のドメインへのリンクか :::product がある記事や固定ページには、広告の断りを自動で本文の前に出す
+affiliate:
+  disclosure: "このページには、アフィリエイト広告が含まれています。"
+  domains: []                   # 例 [af.example.net, amzn.to]
+
+# 残っていたら公開を止める、作業中の印
+markers: ["【要記入", "【要確認", "【写真", "【画像", "TODO:", "FIXME:"]
+
+# 記事に埋め込んでよい場所（動画など）。ここにないサイトの埋め込みがあると、公開を止める
+embeds: [www.youtube.com, www.youtube-nocookie.com]
+
+# 前のURLから新しいURLへの転送。1件ずつ書く
+redirects:
+  /old-post/: /hello/
+  /前の記事、これ？/: /猫・犬、どっち？/
+#  /old-page/: /new-page/

@@ -1,0 +1,32 @@
+skip: 本文へ
+search: 記事を検索
+search_label: 探す言葉
+search_button: 検索
+search_found: "「{q}」の記事は{n}本あります。"
+search_none: "「{q}」の記事はありません。短い言葉に変えて試してください。"
+search_error: 検索のデータを読み込めませんでした。通信を確かめて、もう一度試してください。
+search_noscript: 検索にはJavaScriptが要ります。カテゴリーからも探せます。
+categories: カテゴリー
+archives: 月別
+older: 前の記事
+newer: 次の記事
+older_page: もっと前の記事
+newer_page: 新しい記事
+related: 同じカテゴリーの記事
+contents: この記事の内容
+minutes: "約{n}分"
+updated: 更新
+draft: 下書き
+scheduled: 予約
+preview: 手元の見本です。下書きも出ています。
+not_found: ページが見つかりません
+not_found_note: URLが変わったか、間違っているかもしれません。
+back_home: トップへ戻る
+pages: ページ
+empty: まだ記事がありません。
+product_link: 詳細を見る
+cards:
+  conclusion: 結論
+  point: ポイント
+  note: 補足
+  warning: 注意

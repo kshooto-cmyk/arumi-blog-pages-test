@@ -1,0 +1,49 @@
+# 公開したあとに、本物のURLを開いて確かめる（この試し置き場だけのもの）
+name: 公開したものを確かめる
+
+on:
+  workflow_run:
+    workflows: ["ブログを公開する / Publish the blog"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 1つずつ開く
+        env:
+          SITE: https://kshooto-cmyk.github.io/arumi-blog-pages-test
+        run: |
+          sleep 20
+          bad=0
+          see() {   # パス、期待する番号、期待する種類、中身にあるはずの文字
+            code=$(curl -s -m 20 -o body -D head -w '%{http_code}' "$SITE$1")
+            type=$(grep -i '^content-type:' head | tr -d '\r' | cut -d' ' -f2-)
+            ok=ok; [ "$code" = "$2" ] || ok=NG; case "$type" in $3*) ;; *) ok=NG;; esac; grep -qF -- "$4" body || ok=NG
+            [ $ok = ok ] || bad=1
+            echo "$ok $code $type $1"
+          }
+          see / 200 text/html 試し置き場
+          see /hello/ 200 text/html /arumi-blog-pages-test/
+          see /hello 301 text/html ""
+          see /%E7%8C%AB%E3%83%BB%E7%8A%AC%E3%80%81%E3%81%A9%E3%81%A3%E3%81%A1%EF%BC%9F/ 200 text/html WordPress
+          see /writing-guide/ 200 text/html sample.png
+          see /media/writing-guide/sample.png 200 image/png ""
+          see /category/notes/ 200 text/html arumi-blog-pages-test
+          see /search/ 200 text/html arumi-blog-pages-test
+          see /search.json 200 application/json hello
+          see /feed.xml 200 application/xml "<rss"
+          see /feed/ 200 text/html "<rss"
+          see /sitemap.xml 200 application/xml "<urlset"
+          see /robots.txt 200 text/plain Sitemap
+          see /old-post/ 200 text/html /arumi-blog-pages-test/hello/
+          see /no-such-page/ 404 text/html /arumi-blog-pages-test/
+          see /.well-known/arumi-test.json 200 application/json test
+          for f in $(curl -s "$SITE/" | grep -oE '/arumi-blog-pages-test/(style|site)\.[0-9a-f]+\.(css|js)'); do see "${f#/arumi-blog-pages-test}" 200 "" ""; done
+          exit $bad

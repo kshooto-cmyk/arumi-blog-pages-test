@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+<article class="post" style="--c:{{ color }}">
+<header class="post-head">
+{{ parts.meta(post, t) }}
+<h1>{{ title }}</h1>
+{% if post.updated %}<p class="updated">{{ t.updated }} <time datetime="{{ post.updated | day }}">{{ post.updated | day }}</time></p>{% endif %}
+</header>
+<div class="post-body">
+{% if post.toc | length > 2 %}
+<details class="toc" open><summary>{{ t.contents }}</summary><ol>
+{% for id, text in post.toc %}
+<li><a href="#{{ id }}">{{ text }}</a></li>
+{% endfor %}
+</ol></details>
+{% endif %}
+<div class="prose-wrap">
+{% if post.sponsored and site.disclosure %}<p class="disclosure">{{ site.disclosure }}</p>{% endif %}
+<div class="prose">{{ body }}</div>
+{% if site.author.bio %}
+<section class="author"><h2>{% if site.author.url %}<a href="{{ site.author.url if '://' in site.author.url else site.author.url | url }}">{{ site.author.name }}</a>{% else %}{{ site.author.name }}{% endif %}</h2><p>{{ site.author.bio }}</p></section>
+{% endif %}
+</div>
+</div>
+</article>
+<nav class="turns" aria-label="{{ t.older }} / {{ t.newer }}">
+{% if older %}<a rel="prev" href="{{ older.url | url }}"><span>{{ t.older }}</span>{{ older.title }}</a>{% endif %}
+{% if newer %}<a class="next" rel="next" href="{{ newer.url | url }}"><span>{{ t.newer }}</span>{{ newer.title }}</a>{% endif %}
+</nav>
+{% if related %}
+<section class="related"><h2>{{ t.related }}</h2><ul class="rows">
+{% for p in related %}
+<li><a href="{{ p.url | url }}"><time datetime="{{ p.date | day }}">{{ p.date | day }}</time><span>{{ p.title }}</span></a></li>
+{% endfor %}
+</ul></section>
+{% endif %}
+{% endblock %}
