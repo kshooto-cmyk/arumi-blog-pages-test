@@ -1,0 +1,32 @@
+skip: Skip to content
+search: Search
+search_label: Search for
+search_button: Search
+search_found: "{n} posts match “{q}”."
+search_none: "No posts match “{q}”. Try a shorter word."
+search_error: The search data could not be loaded. Check your connection and try again.
+search_noscript: Search needs JavaScript. You can also browse by category.
+categories: Categories
+archives: Archives
+older: Previous
+newer: Next
+older_page: Older posts
+newer_page: Newer posts
+related: Related posts
+contents: On this page
+minutes: "{n} min read"
+updated: Updated
+draft: Draft
+scheduled: Scheduled
+preview: Local preview, drafts included.
+not_found: Page not found
+not_found_note: The address may have changed or been mistyped.
+back_home: Back to the home page
+pages: Pages
+empty: No posts yet.
+product_link: View details
+cards:
+  conclusion: Bottom line
+  point: Key point
+  note: Note
+  warning: Caution

@@ -1,0 +1,17 @@
+# 使っている部品の新しい版を、月に1回、まとめてPRで知らせる / Monthly PR with new versions of the dependencies
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

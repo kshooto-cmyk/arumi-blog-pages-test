@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head"><h1>{{ title }}</h1><p>{{ t.not_found_note }}</p></header>
+<div class="columns one"><p class="prose"><a href="{{ '/' | url }}">{{ t.back_home }}</a> / <a href="{{ '/search/' | url }}">{{ t.search }}</a></p></div>
+{% endblock %}

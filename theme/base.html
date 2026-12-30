@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site.name ~ (" | " ~ site.tagline if site.tagline else "") if url == "/" else title ~ " | " ~ site.name }}</title>
+<meta name="description" content="{{ description }}">
+{% if not index %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% if url != "/404.html" %}
+<link rel="canonical" href="{{ url | absolute }}">
+{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="{{ 'article' if ld else 'website' }}">
+<meta property="og:url" content="{{ url | absolute }}">
+<meta property="og:site_name" content="{{ site.name }}">
+{% if image %}
+<meta property="og:image" content="{{ image | absolute }}">
+{% endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if image else 'summary' }}">
+<link rel="icon" href="{{ '/icon.svg' | url }}" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ feed | url }}">
+<link rel="stylesheet" href="{{ '/style.css' | url }}">
+<style>:root{--accent:{{ site.accent }}}</style>
+{% if ld %}
+<script type="application/ld+json">{{ ld }}</script>
+{% endif %}
+{% include "head-extra.html" %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+{% if preview %}
+<p class="preview">{{ t.preview }}</p>
+{% endif %}
+<header class="site-head">
+<a class="site-name" href="{{ '/' | url }}">{{ site.name }}</a>
+<nav aria-label="{{ t.categories }}">
+{% for c in all_categories %}
+<a href="{{ ('/category/' ~ c.slug ~ '/') | url }}"{% if url.startswith('/category/' ~ c.slug ~ '/') %} aria-current="page"{% endif %} style="--c:{{ c.color }}">{{ c.name }}</a>
+{% endfor %}
+<a href="{{ '/search/' | url }}">{{ t.search }}</a>
+</nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-foot">
+<nav aria-label="{{ t.pages }}">
+{% for p in menu %}
+<a href="{{ p.url | url }}">{{ p.title }}</a>
+{% endfor %}
+<a href="{{ feed | url }}">RSS</a>
+</nav>
+<p>© {{ year }} {{ site.author.name }}</p>
+</footer>
+<script src="{{ '/site.js' | url }}" defer></script>
+</body>
+</html>

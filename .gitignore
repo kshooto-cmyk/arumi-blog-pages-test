@@ -1,0 +1,14 @@
+/dist/
+/preview/
+.build-*/
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+.DS_Store

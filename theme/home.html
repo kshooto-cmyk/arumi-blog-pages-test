@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+{% if page == 1 %}
+<header class="hero"><h1>{{ site.tagline or site.name }}</h1></header>
+{% else %}
+<header class="page-head"><h1>{{ t.older_page }}</h1><p>{{ page }} / {{ last }}</p></header>
+{% endif %}
+<div class="columns">
+<div>
+{{ parts.entries(posts, t) }}
+{{ parts.pager(page, last, older, newer, t) }}
+</div>
+<aside>
+{% if site.author.bio %}
+<section><h2>{{ site.author.name }}</h2><p>{{ site.author.bio }}</p></section>
+{% endif %}
+<section><h2>{{ t.categories }}</h2><ul class="counts">
+{% for c in all_categories %}
+<li style="--c:{{ c.color }}"><a class="tag" href="{{ ('/category/' ~ c.slug ~ '/') | url }}">{{ c.name }}</a><span>{{ count(c) }}</span></li>
+{% endfor %}
+</ul></section>
+<section><h2>{{ t.archives }}</h2><ul class="counts">
+{% for m in months %}
+<li><a href="{{ m.url | url }}">{{ m.year }}-{{ m.month }}</a><span>{{ m.count }}</span></li>
+{% endfor %}
+</ul></section>
+</aside>
+</div>
+{% endblock %}

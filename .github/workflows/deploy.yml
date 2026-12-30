@@ -1,0 +1,60 @@
+# PR では、作れるかだけ確かめる。main に入ったときと定時に公開する。
+# A pull request only checks that the site builds. Merging to main, and the schedule, publish it.
+# リポジトリの変数 BLOG_DEPLOY が on のときだけ公開する。止めたいときは off にする
+# Nothing is published unless the repository variable BLOG_DEPLOY is on. Set it to off to stop.
+name: ブログを公開する / Publish the blog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"   # 6時間ごと。先の日時にした記事は、時刻を過ぎたあとの回で出る / every 6 hours; scheduled posts go out on the next run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2          # 下の「違い」で、1つ前と比べるため / so that the step below can compare
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: サイトを作る（問題があれば、ここで止まる） / Build (stops here if anything is wrong)
+        run: python blog.py build
+      - name: 公開中との違い / What would change
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          python blog.py changes --from HEAD^1 2>&1 | tee changes.txt
+          { echo '```'; cat changes.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.BLOG_DEPLOY == 'on'
+        with:
+          path: dist
+          include-hidden-files: true   # static/.well-known/ も公開する / also publish static/.well-known/
+  publish:
+    needs: blog
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.BLOG_DEPLOY == 'on'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
